@@ -1,0 +1,13 @@
+- name: variable
+  hosts: aws_server
+  become: yes
+
+  vars:
+    pkg: httpd
+
+  tasks:
+   - name: install apache
+     package:
+      name: "{{pkg}}"
+      state: present
+  

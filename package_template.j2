@@ -1,0 +1,9 @@
+#!/bin/bash
+
+{% if ansible_hostname == "dnf" %}
+sudo yum install -y telnet
+{% elif ansible_hostname == "apt" %}
+sudo apt install -y telnet
+{% else %}
+echo unknown host
+{% endif %} 

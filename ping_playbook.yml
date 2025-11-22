@@ -1,0 +1,8 @@
+- name: to ping
+  hosts: all
+  gather_facts: true
+
+  tasks:
+   - name: ping
+     ping
+

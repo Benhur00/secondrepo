@@ -1,0 +1,24 @@
+- name: handlers
+  hosts: aws_server
+  become: yes
+
+  tasks: 
+    - name: instal nginx
+      package:
+        name: nginx
+        state: present
+      notify: restart nginx
+
+    - name: update conf
+      copy:
+        src: /etc/nginx/nginx.conf
+        dest: /etc/nginx/conf.d
+        remote_src: yes
+      notify: restart nginx
+   
+  handlers: 
+    - name: restart nginx
+      service: 
+        name: nginx
+        state: restarted 
+  

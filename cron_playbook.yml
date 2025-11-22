@@ -1,0 +1,23 @@
+- name: file creation
+  hosts: aws_server
+  become: yes
+
+  tasks:
+    - name: install cron
+      yum: 
+        name: cronie
+        state: present
+      
+    - name: run cron
+      service: 
+         name: crond
+         state: started
+         enabled: yes 
+
+    - name: create a file
+      cron:
+        name: "file"
+        minute: "18"
+        hour: "7"
+        job: "touch /home/ec2-user/yooo.txt"
+        user: ec2-user

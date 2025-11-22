@@ -1,0 +1,22 @@
+
+- name: file creation
+  hosts: aws_server
+  become: yes
+
+  tasks: 
+  - name: create file
+    file:
+      path: /home/ec2-user/bennu.txt
+      state: touch
+
+  - name: copy file
+    copy:
+      src: /home/ec2-user/bennu.txt
+      dest: /home/ec2-user/Downloads/bennu.txt
+      remote_src: yes    
+
+  - name: add a line
+    lineinfile: 
+          path: /home/ec2-user/Downloads/bennu.txt
+          line: "hi"
+          

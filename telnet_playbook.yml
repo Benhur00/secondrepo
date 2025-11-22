@@ -1,0 +1,14 @@
+
+- name: telnet install
+  hosts: aws_server
+  become: yes
+
+  tasks:
+   - name: install telnet
+     template:
+       src: package_template.j2
+       dest: /tmp/install_telnet.sh
+       mode: "0755"
+
+   - name: run telnet
+     command: /tmp/install_telnet.sh

@@ -1,0 +1,17 @@
+- name: file create
+  hosts: aws_server
+  strategy: free
+  become: yes
+
+  tasks: 
+    - name: install apache
+      dnf:
+         name: httpd
+         state: present
+
+    - name: file create 
+      file:
+        path: /home/ec2-user/hello.txt
+        state: touch
+      
+ 
